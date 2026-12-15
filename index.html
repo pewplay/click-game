@@ -1,83 +1,87 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#007ce9">
+  <meta name="theme-color" content="#171136">
   <title>Click Game</title>
+  <script src="ui/pewplay-theme.js"></script>
+  <link rel="stylesheet" href="ui/pewplay-ui.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main id="app">
-    <!-- Start screen -->
-    <section class="screen play-screen" id="play-screen">
-      <h1 class="logo">Click</h1>
-      <p class="tagline">Pop the symbols. As many as you can.</p>
-      <button class="btn btn-big" id="play-btn" type="button">Play</button>
-      <p class="best-line" id="best-line" hidden>Best: <strong id="best-start">0</strong></p>
+    <section id="play" class="hidden" aria-label="Click Game play area">
+      <header id="head">
+        <div class="stat"><span class="stat-label">Score</span><span id="stat-score" class="stat-value">0</span></div>
+        <div class="stat"><span class="stat-label" id="stat-time-label">Time</span><span id="stat-time" class="stat-value">0:00</span></div>
+        <div class="stat"><span class="stat-label">Streak</span><span id="stat-streak" class="stat-value">×0</span></div>
+        <div class="stat best-stat"><span class="stat-label">Best</span><span id="stat-best" class="stat-value">0</span></div>
+        <div class="topbar">
+          <button id="btn-pause" class="pp-iconbtn" type="button" aria-label="Pause">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>
+          </button>
+          <button id="btn-sound" class="pp-iconbtn" type="button" aria-label="Sound on" aria-pressed="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+          <button id="btn-end" class="pp-iconbtn" type="button" aria-label="End round">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="10.6" y="4" width="2.8" height="16" rx="1.4" transform="rotate(45 12 12)"/><rect x="10.6" y="4" width="2.8" height="16" rx="1.4" transform="rotate(-45 12 12)"/></svg>
+          </button>
+        </div>
+      </header>
+      <div id="field" role="group" aria-label="Symbols to pop. Click or tap a symbol, or Tab to it and press Enter."></div>
+      <p id="hint">Pop the symbols! Golden ones are worth 5 — keep the streak alive for bonus points.</p>
+      <p id="live" class="sr-only" aria-live="polite"></p>
     </section>
 
-    <!-- Category screen -->
-    <section class="screen select-screen" id="select-screen">
-      <h2>What do you want to click?</h2>
-      <div class="select-option-container" id="options">
-        <button class="option" type="button" data-cat="animal"><span class="icon" data-icon="paw"></span><span class="option-name">Animals</span></button>
-        <button class="option" type="button" data-cat="object"><span class="icon" data-icon="cubes"></span><span class="option-name">Objects</span></button>
-        <button class="option" type="button" data-cat="letter"><span class="icon" data-icon="font"></span><span class="option-name">Letters</span></button>
-        <button class="option" type="button" data-cat="number"><span class="icon" data-icon="arrow-up-9-1"></span><span class="option-name">Numbers</span></button>
+    <section id="start" class="pp-start" aria-labelledby="start-title">
+      <div class="pp-start-inner">
+        <header class="pp-start-head">
+          <svg class="pp-icon" viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="14" fill="#241a52"/><circle cx="26" cy="26" r="15" fill="#ffd166"/><path d="M26 17l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L26 31l-5.6 3 1.3-6.2-4.7-4.3 6.3-.7z" fill="#b97e10"/><path d="M26 4v5M26 43v5M4 26h5M43 26h5M10.5 10.5l3.5 3.5M38 38l3.5 3.5M41.5 10.5L38 14M14 38l-3.5 3.5" stroke="#8f7bff" stroke-width="2.6" stroke-linecap="round"/></svg>
+          <div>
+            <h1 id="start-title" class="pp-start-title">Click Game</h1>
+            <p class="pp-start-lead">Colourful symbols pop up everywhere — tap them all, chase the golden ones, and don't break your streak.</p>
+          </div>
+        </header>
+        <div class="pp-modes">
+          <article class="pp-mode">
+            <svg class="pp-mode-art" preserveAspectRatio="xMidYMid slice" viewBox="0 0 320 90" aria-hidden="true"><rect width="320" height="90" fill="#241a52"/><g><circle cx="42" cy="45" r="27" fill="#ff8fa3"/><path d="M30 34l-3-10 9 5M54 34l3-10-9 5" fill="#ff8fa3"/><circle cx="42" cy="47" r="15" fill="#ffd9e0"/><circle cx="37" cy="45" r="2.2" fill="#241a52"/><circle cx="47" cy="45" r="2.2" fill="#241a52"/><path d="M40 51h4l-2 2.4z" fill="#e5486c"/></g><g><circle cx="112" cy="45" r="27" fill="#ffd166"/><path d="M112 27l5.4 11.6 12.6 1.4-9.4 8.6 2.6 12.4L112 55l-11.2 6 2.6-12.4-9.4-8.6 12.6-1.4z" fill="#fff3d6"/></g><g><circle cx="182" cy="45" r="27" fill="#4cc9c0"/><text x="182" y="58" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="36" fill="#e6fffb">A</text></g><g><circle cx="252" cy="45" r="27" fill="#8f7bff"/><text x="252" y="58" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="36" fill="#f0ebff">7</text></g><path d="M292 12l3 8M306 26l-8 3M300 6l-2 8" stroke="#ffd166" stroke-width="3" stroke-linecap="round"/></svg>
+            <h2 class="pp-mode-title">What will you pop?</h2>
+            <p class="pp-mode-text">Pick a family of symbols, then pop away. <strong>Calm</strong> is endless, with a checkpoint every 50 points. <strong>Sprint</strong> gives you 60 seconds to pop as many as you can.</p>
+            <div class="pp-seg seg-cats" role="group" aria-label="Symbol family">
+              <button type="button" data-cat="animals">Animals</button>
+              <button type="button" data-cat="objects">Objects</button>
+              <button type="button" data-cat="letters">Letters</button>
+              <button type="button" data-cat="numbers">Numbers</button>
+              <button type="button" data-cat="mix">Mix</button>
+            </div>
+            <div class="pp-seg" role="group" aria-label="Pace">
+              <button type="button" data-mode="calm">Calm · endless</button>
+              <button type="button" data-mode="sprint">Sprint · 60s</button>
+            </div>
+            <button id="btn-play" class="pp-btn primary" type="button">Start popping</button>
+          </article>
+        </div>
+        <p id="record" class="pp-start-foot"></p>
       </div>
-      <button class="btn btn-ghost" id="back-btn" type="button">Back</button>
     </section>
 
-    <!-- Game screen -->
-    <section class="screen game-screen" id="game-screen">
-      <div class="hud">
-        <div class="hud-item">Time <span id="time">00:00</span></div>
-        <div class="hud-item">Score <span id="score">0</span></div>
-        <button class="hud-btn" id="end-btn" type="button" aria-label="End game" title="End game"><span data-icon="xmark"></span></button>
-      </div>
-      <div class="field" id="field"></div>
-      <div class="hint" id="hint">Tap the symbols!</div>
-
-      <!-- Checkpoint every 50 points -->
-      <div class="overlay" id="message" hidden>
-        <div class="card">
-          <p class="card-big" id="checkpoint-score">50</p>
-          <p>points! This game never ends on its own.<br>Do you want to stop here?</p>
-          <div class="btn-row">
-            <button class="btn" id="no-btn" type="button">Keep going</button>
-            <button class="btn btn-ghost" id="yes-btn" type="button">Stop</button>
-          </div>
+    <div id="overlay" class="pp-overlay hidden">
+      <div class="pp-panel" role="dialog" aria-labelledby="ov-name">
+        <div class="pp-head">
+          <svg class="pp-icon" viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="14" fill="#241a52"/><circle cx="26" cy="26" r="15" fill="#ffd166"/><path d="M26 17l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L26 31l-5.6 3 1.3-6.2-4.7-4.3 6.3-.7z" fill="#b97e10"/><path d="M26 4v5M26 43v5M4 26h5M43 26h5" stroke="#8f7bff" stroke-width="2.6" stroke-linecap="round"/></svg>
+          <div id="ov-title" class="pp-eyebrow"></div>
+          <h1 id="ov-name" class="pp-title">Click Game</h1>
+        </div>
+        <p id="ov-text" class="pp-text"></p>
+        <div id="actions" class="pp-actions">
+          <button id="ov-primary" class="pp-btn primary" type="button">Resume</button>
+          <button id="ov-secondary" class="pp-btn" type="button">Restart</button>
+          <button id="ov-tertiary" class="pp-btn" type="button">Main menu</button>
         </div>
       </div>
-
-      <!-- Results -->
-      <div class="overlay" id="results" hidden>
-        <div class="card">
-          <h2 id="result-title">Well clicked!</h2>
-          <div class="stats">
-            <div><span class="stat-label">Score</span><span class="stat-val" id="final-score">0</span></div>
-            <div><span class="stat-label">Time</span><span class="stat-val" id="final-time">00:00</span></div>
-            <div><span class="stat-label">Best</span><span class="stat-val" id="final-best">0</span></div>
-          </div>
-          <p class="new-best" id="new-best" hidden>New best score!</p>
-          <div class="btn-row">
-            <button class="btn" id="again-btn" type="button">Play again</button>
-            <button class="btn btn-ghost" id="menu-btn" type="button">Menu</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Pause (page hidden) -->
-      <div class="overlay" id="paused" hidden>
-        <div class="card">
-          <h2>Paused</h2>
-          <div class="btn-row"><button class="btn" id="resume-btn" type="button">Resume</button></div>
-        </div>
-      </div>
-    </section>
+    </div>
   </main>
-  <script src="icons.js"></script>
-  <script src="script.js"></script>
+  <script src="game.js"></script>
 </body>
 </html>

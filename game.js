@@ -31,31 +31,31 @@
      are text in the system font. `ink` is the glyph colour on the coloured disc. */
   function svg(inner) { return '<svg viewBox="0 0 64 64" aria-hidden="true">' + inner + '</svg>'; }
   var ANIMALS = [
-    { name: 'cat', art: function (c) { return svg('<path d="M18 24l-4-13 12 7M46 24l4-13-12 7" fill="' + c + '"/><circle cx="32" cy="36" r="19" fill="' + c + '"/><circle cx="25" cy="34" r="2.6" fill="#241a52"/><circle cx="39" cy="34" r="2.6" fill="#241a52"/><path d="M29.5 41h5L32 44.4z" fill="#e5486c"/><path d="M14 40h8M15 46l7-2M50 40h-8M49 46l-7-2" stroke="#241a52" stroke-width="2" stroke-linecap="round"/>'); } },
-    { name: 'fish', art: function (c) { return svg('<path d="M8 32c8-11 20-16 30-16 9 0 15 6 18 16-3 10-9 16-18 16-10 0-22-5-30-16z" fill="' + c + '"/><path d="M10 32L2 20v24z" fill="' + c + '" opacity=".75"/><circle cx="45" cy="28" r="3" fill="#241a52"/><path d="M24 20c4 7 4 17 0 24M33 18c4 8 4 20 0 28" stroke="#ffffff" stroke-width="2.4" fill="none" opacity=".65" stroke-linecap="round"/>'); } },
-    { name: 'bird', art: function (c) { return svg('<ellipse cx="31" cy="38" rx="19" ry="15" fill="' + c + '"/><circle cx="45" cy="25" r="10" fill="' + c + '"/><path d="M54 25l9 3-9 4z" fill="#ffb35c"/><circle cx="47" cy="23" r="2.4" fill="#241a52"/><path d="M20 34c7-3 15 1 18 8-7 3-15-1-18-8z" fill="#ffffff" opacity=".55"/><path d="M14 40L3 48l13 2M28 53v6M38 53v6" stroke="' + c + '" stroke-width="3.4" fill="none" stroke-linecap="round"/>'); } },
-    { name: 'rabbit', art: function (c) { return svg('<ellipse cx="23" cy="15" rx="6" ry="14" fill="' + c + '" transform="rotate(-9 23 15)"/><ellipse cx="41" cy="15" rx="6" ry="14" fill="' + c + '" transform="rotate(9 41 15)"/><ellipse cx="23" cy="16" rx="2.8" ry="9" fill="#ff8fa3" transform="rotate(-9 23 16)"/><ellipse cx="41" cy="16" rx="2.8" ry="9" fill="#ff8fa3" transform="rotate(9 41 16)"/><circle cx="32" cy="42" r="17" fill="' + c + '"/><circle cx="26" cy="40" r="2.5" fill="#241a52"/><circle cx="38" cy="40" r="2.5" fill="#241a52"/><path d="M30 46h4l-2 2.6z" fill="#e5486c"/><rect x="29.5" y="50" width="5" height="6" rx="1.4" fill="#ffffff"/>'); } },
-    { name: 'turtle', art: function (c) { return svg('<circle cx="52" cy="30" r="8" fill="' + c + '"/><circle cx="54" cy="28" r="1.9" fill="#241a52"/><path d="M8 44a24 17 0 0 1 44-6 24 17 0 0 1-6 10H14a8 8 0 0 1-6-4z" fill="' + c + '"/><path d="M16 44a16 12 0 0 1 30-4" stroke="#ffffff" stroke-width="2.6" fill="none" opacity=".6"/><circle cx="27" cy="36" r="4.4" fill="#ffffff" opacity=".55"/><circle cx="39" cy="42" r="3.4" fill="#ffffff" opacity=".55"/><path d="M16 52l-4 6M44 52l4 6" stroke="' + c + '" stroke-width="4.4" stroke-linecap="round"/>'); } },
-    { name: 'butterfly', art: function (c) { return svg('<ellipse cx="19" cy="24" rx="14" ry="10" fill="' + c + '" transform="rotate(-28 19 24)"/><ellipse cx="45" cy="24" rx="14" ry="10" fill="' + c + '" transform="rotate(28 45 24)"/><ellipse cx="21" cy="44" rx="11" ry="8" fill="' + c + '" opacity=".75" transform="rotate(24 21 44)"/><ellipse cx="43" cy="44" rx="11" ry="8" fill="' + c + '" opacity=".75" transform="rotate(-24 43 44)"/><circle cx="18" cy="23" r="3.4" fill="#ffffff" opacity=".8"/><circle cx="46" cy="23" r="3.4" fill="#ffffff" opacity=".8"/><rect x="29" y="16" width="6" height="36" rx="3" fill="#241a52"/><path d="M30 16c-3-6-8-9-12-10M34 16c3-6 8-9 12-10" stroke="#241a52" stroke-width="2.4" fill="none" stroke-linecap="round"/>'); } },
-    { name: 'frog', art: function (c) { return svg('<circle cx="20" cy="20" r="9" fill="' + c + '"/><circle cx="44" cy="20" r="9" fill="' + c + '"/><circle cx="20" cy="20" r="5" fill="#ffffff"/><circle cx="44" cy="20" r="5" fill="#ffffff"/><circle cx="20" cy="21" r="2.6" fill="#241a52"/><circle cx="44" cy="21" r="2.6" fill="#241a52"/><ellipse cx="32" cy="42" rx="22" ry="16" fill="' + c + '"/><path d="M20 42c4 6 20 6 24 0" stroke="#241a52" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="16" cy="46" r="4" fill="#ff8fa3" opacity=".8"/><circle cx="48" cy="46" r="4" fill="#ff8fa3" opacity=".8"/>'); } },
-    { name: 'owl', art: function (c) { return svg('<path d="M16 14l6 6M48 14l-6 6" stroke="' + c + '" stroke-width="5" stroke-linecap="round"/><ellipse cx="32" cy="36" rx="20" ry="23" fill="' + c + '"/><circle cx="24" cy="30" r="8" fill="#ffffff"/><circle cx="40" cy="30" r="8" fill="#ffffff"/><circle cx="24" cy="31" r="3.6" fill="#241a52"/><circle cx="40" cy="31" r="3.6" fill="#241a52"/><path d="M29 39h6l-3 4.4z" fill="#ffb35c"/><path d="M22 50c3 3 7 3 10 0 3 3 7 3 10 0" stroke="#ffffff" stroke-width="2.4" fill="none" opacity=".65" stroke-linecap="round"/>'); } }
+    { name: 'cat', art: function (c) { return svg('<path d="M18 24l-4-13 12 7M46 24l4-13-12 7" fill="' + c + '"/><circle cx="32" cy="36" r="19" fill="' + c + '"/><circle cx="25" cy="34" r="2.6" fill="#43302b"/><circle cx="39" cy="34" r="2.6" fill="#43302b"/><path d="M29.5 41h5L32 44.4z" fill="#e5486c"/><path d="M14 40h8M15 46l7-2M50 40h-8M49 46l-7-2" stroke="#43302b" stroke-width="2" stroke-linecap="round"/>'); } },
+    { name: 'fish', art: function (c) { return svg('<path d="M8 32c8-11 20-16 30-16 9 0 15 6 18 16-3 10-9 16-18 16-10 0-22-5-30-16z" fill="' + c + '"/><path d="M10 32L2 20v24z" fill="' + c + '" opacity=".75"/><circle cx="45" cy="28" r="3" fill="#43302b"/><path d="M24 20c4 7 4 17 0 24M33 18c4 8 4 20 0 28" stroke="#ffffff" stroke-width="2.4" fill="none" opacity=".65" stroke-linecap="round"/>'); } },
+    { name: 'bird', art: function (c) { return svg('<ellipse cx="31" cy="38" rx="19" ry="15" fill="' + c + '"/><circle cx="45" cy="25" r="10" fill="' + c + '"/><path d="M54 25l9 3-9 4z" fill="#ffb35c"/><circle cx="47" cy="23" r="2.4" fill="#43302b"/><path d="M20 34c7-3 15 1 18 8-7 3-15-1-18-8z" fill="#ffffff" opacity=".55"/><path d="M14 40L3 48l13 2M28 53v6M38 53v6" stroke="' + c + '" stroke-width="3.4" fill="none" stroke-linecap="round"/>'); } },
+    { name: 'rabbit', art: function (c) { return svg('<ellipse cx="23" cy="15" rx="6" ry="14" fill="' + c + '" transform="rotate(-9 23 15)"/><ellipse cx="41" cy="15" rx="6" ry="14" fill="' + c + '" transform="rotate(9 41 15)"/><ellipse cx="23" cy="16" rx="2.8" ry="9" fill="#ff8fa3" transform="rotate(-9 23 16)"/><ellipse cx="41" cy="16" rx="2.8" ry="9" fill="#ff8fa3" transform="rotate(9 41 16)"/><circle cx="32" cy="42" r="17" fill="' + c + '"/><circle cx="26" cy="40" r="2.5" fill="#43302b"/><circle cx="38" cy="40" r="2.5" fill="#43302b"/><path d="M30 46h4l-2 2.6z" fill="#e5486c"/><rect x="29.5" y="50" width="5" height="6" rx="1.4" fill="#ffffff"/>'); } },
+    { name: 'turtle', art: function (c) { return svg('<circle cx="52" cy="30" r="8" fill="' + c + '"/><circle cx="54" cy="28" r="1.9" fill="#43302b"/><path d="M8 44a24 17 0 0 1 44-6 24 17 0 0 1-6 10H14a8 8 0 0 1-6-4z" fill="' + c + '"/><path d="M16 44a16 12 0 0 1 30-4" stroke="#ffffff" stroke-width="2.6" fill="none" opacity=".6"/><circle cx="27" cy="36" r="4.4" fill="#ffffff" opacity=".55"/><circle cx="39" cy="42" r="3.4" fill="#ffffff" opacity=".55"/><path d="M16 52l-4 6M44 52l4 6" stroke="' + c + '" stroke-width="4.4" stroke-linecap="round"/>'); } },
+    { name: 'butterfly', art: function (c) { return svg('<ellipse cx="19" cy="24" rx="14" ry="10" fill="' + c + '" transform="rotate(-28 19 24)"/><ellipse cx="45" cy="24" rx="14" ry="10" fill="' + c + '" transform="rotate(28 45 24)"/><ellipse cx="21" cy="44" rx="11" ry="8" fill="' + c + '" opacity=".75" transform="rotate(24 21 44)"/><ellipse cx="43" cy="44" rx="11" ry="8" fill="' + c + '" opacity=".75" transform="rotate(-24 43 44)"/><circle cx="18" cy="23" r="3.4" fill="#ffffff" opacity=".8"/><circle cx="46" cy="23" r="3.4" fill="#ffffff" opacity=".8"/><rect x="29" y="16" width="6" height="36" rx="3" fill="#43302b"/><path d="M30 16c-3-6-8-9-12-10M34 16c3-6 8-9 12-10" stroke="#43302b" stroke-width="2.4" fill="none" stroke-linecap="round"/>'); } },
+    { name: 'frog', art: function (c) { return svg('<circle cx="20" cy="20" r="9" fill="' + c + '"/><circle cx="44" cy="20" r="9" fill="' + c + '"/><circle cx="20" cy="20" r="5" fill="#ffffff"/><circle cx="44" cy="20" r="5" fill="#ffffff"/><circle cx="20" cy="21" r="2.6" fill="#43302b"/><circle cx="44" cy="21" r="2.6" fill="#43302b"/><ellipse cx="32" cy="42" rx="22" ry="16" fill="' + c + '"/><path d="M20 42c4 6 20 6 24 0" stroke="#43302b" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="16" cy="46" r="4" fill="#ff8fa3" opacity=".8"/><circle cx="48" cy="46" r="4" fill="#ff8fa3" opacity=".8"/>'); } },
+    { name: 'owl', art: function (c) { return svg('<path d="M16 14l6 6M48 14l-6 6" stroke="' + c + '" stroke-width="5" stroke-linecap="round"/><ellipse cx="32" cy="36" rx="20" ry="23" fill="' + c + '"/><circle cx="24" cy="30" r="8" fill="#ffffff"/><circle cx="40" cy="30" r="8" fill="#ffffff"/><circle cx="24" cy="31" r="3.6" fill="#43302b"/><circle cx="40" cy="31" r="3.6" fill="#43302b"/><path d="M29 39h6l-3 4.4z" fill="#ffb35c"/><path d="M22 50c3 3 7 3 10 0 3 3 7 3 10 0" stroke="#ffffff" stroke-width="2.4" fill="none" opacity=".65" stroke-linecap="round"/>'); } }
   ];
   var OBJECTS = [
     { name: 'star', art: function (c) { return svg('<path d="M32 5l8 17.4L59 25l-14 13 3.8 18.6L32 47.4 15.2 56.6 19 38 5 25l19-2.6z" fill="' + c + '"/>'); } },
     { name: 'heart', art: function (c) { return svg('<path d="M32 56C14 42 6 31 6 20.5 6 11 13 5 20.5 5c5 0 9.4 2.8 11.5 7 2.1-4.2 6.5-7 11.5-7C51 5 58 11 58 20.5 58 31 50 42 32 56z" fill="' + c + '"/><ellipse cx="20" cy="18" rx="5" ry="3.4" fill="#ffffff" opacity=".55" transform="rotate(-24 20 18)"/>'); } },
-    { name: 'balloon', art: function (c) { return svg('<ellipse cx="32" cy="24" rx="19" ry="22" fill="' + c + '"/><ellipse cx="24" cy="15" rx="5.4" ry="8" fill="#ffffff" opacity=".5" transform="rotate(-18 24 15)"/><path d="M28 45h8l-4 6z" fill="' + c + '"/><path d="M32 51c-4 4 4 5 0 10" stroke="#241a52" stroke-width="2.2" fill="none" stroke-linecap="round"/>'); } },
-    { name: 'kite', art: function (c) { return svg('<path d="M32 3l19 24-19 22L13 27z" fill="' + c + '"/><path d="M32 3v46M13 27h38" stroke="#ffffff" stroke-width="2.4" opacity=".65"/><path d="M32 49c-2 5 4 6 2 12" stroke="#241a52" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M30 55l-6-2 2 6M35 60l-6-2 2 6" fill="#ffb35c"/>'); } },
-    { name: 'umbrella', art: function (c) { return svg('<path d="M32 6a26 22 0 0 1 26 24c-4.4-4-9-4-13 0-4.4-4-9-4-13 0-4.4-4-9-4-13 0-4.4-4-9-4-13 0A26 22 0 0 1 32 6z" fill="' + c + '"/><path d="M32 6v38a7 7 0 0 0 14 0" stroke="#241a52" stroke-width="3.6" fill="none" stroke-linecap="round"/><path d="M32 6c-7 6-11 14-12 24M32 6c7 6 11 14 12 24" stroke="#ffffff" stroke-width="2.2" fill="none" opacity=".55"/>'); } },
+    { name: 'balloon', art: function (c) { return svg('<ellipse cx="32" cy="24" rx="19" ry="22" fill="' + c + '"/><ellipse cx="24" cy="15" rx="5.4" ry="8" fill="#ffffff" opacity=".5" transform="rotate(-18 24 15)"/><path d="M28 45h8l-4 6z" fill="' + c + '"/><path d="M32 51c-4 4 4 5 0 10" stroke="#43302b" stroke-width="2.2" fill="none" stroke-linecap="round"/>'); } },
+    { name: 'kite', art: function (c) { return svg('<path d="M32 3l19 24-19 22L13 27z" fill="' + c + '"/><path d="M32 3v46M13 27h38" stroke="#ffffff" stroke-width="2.4" opacity=".65"/><path d="M32 49c-2 5 4 6 2 12" stroke="#43302b" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M30 55l-6-2 2 6M35 60l-6-2 2 6" fill="#ffb35c"/>'); } },
+    { name: 'umbrella', art: function (c) { return svg('<path d="M32 6a26 22 0 0 1 26 24c-4.4-4-9-4-13 0-4.4-4-9-4-13 0-4.4-4-9-4-13 0-4.4-4-9-4-13 0A26 22 0 0 1 32 6z" fill="' + c + '"/><path d="M32 6v38a7 7 0 0 0 14 0" stroke="#43302b" stroke-width="3.6" fill="none" stroke-linecap="round"/><path d="M32 6c-7 6-11 14-12 24M32 6c7 6 11 14 12 24" stroke="#ffffff" stroke-width="2.2" fill="none" opacity=".55"/>'); } },
     { name: 'flower', art: function (c) { return svg('<g fill="' + c + '"><ellipse cx="32" cy="14" rx="8.6" ry="11"/><ellipse cx="49" cy="26" rx="8.6" ry="11" transform="rotate(72 49 26)"/><ellipse cx="42" cy="45" rx="8.6" ry="11" transform="rotate(144 42 45)"/><ellipse cx="22" cy="45" rx="8.6" ry="11" transform="rotate(-144 22 45)"/><ellipse cx="15" cy="26" rx="8.6" ry="11" transform="rotate(-72 15 26)"/></g><circle cx="32" cy="31" r="9" fill="#ffd166"/><circle cx="29" cy="29" r="1.7" fill="#b97e10"/><circle cx="35" cy="33" r="1.7" fill="#b97e10"/><circle cx="32" cy="35" r="1.4" fill="#b97e10"/>'); } },
-    { name: 'sun', art: function (c) { return svg('<g stroke="' + c + '" stroke-width="5" stroke-linecap="round"><path d="M32 3v8M32 53v8M3 32h8M53 32h8M11 11l6 6M47 47l6 6M53 11l-6 6M17 47l-6 6"/></g><circle cx="32" cy="32" r="15" fill="' + c + '"/><circle cx="27" cy="30" r="2.2" fill="#241a52"/><circle cx="37" cy="30" r="2.2" fill="#241a52"/><path d="M26 36c2 3 10 3 12 0" stroke="#241a52" stroke-width="2.4" fill="none" stroke-linecap="round"/>'); } },
+    { name: 'sun', art: function (c) { return svg('<g stroke="' + c + '" stroke-width="5" stroke-linecap="round"><path d="M32 3v8M32 53v8M3 32h8M53 32h8M11 11l6 6M47 47l6 6M53 11l-6 6M17 47l-6 6"/></g><circle cx="32" cy="32" r="15" fill="' + c + '"/><circle cx="27" cy="30" r="2.2" fill="#43302b"/><circle cx="37" cy="30" r="2.2" fill="#43302b"/><path d="M26 36c2 3 10 3 12 0" stroke="#43302b" stroke-width="2.4" fill="none" stroke-linecap="round"/>'); } },
     { name: 'rocket', art: function (c) { return svg('<path d="M32 3c9 8 13 19 13 32l-13 8-13-8c0-13 4-24 13-32z" fill="' + c + '"/><circle cx="32" cy="24" r="7" fill="#bfe9ff"/><circle cx="32" cy="24" r="7" fill="none" stroke="#ffffff" stroke-width="2.4"/><path d="M19 35c-6 3-9 9-9 16l10-5M45 35c6 3 9 9 9 16l-10-5" fill="#ffb35c"/><path d="M27 47c1 6 3 10 5 14 2-4 4-8 5-14z" fill="#ffd166"/>'); } },
     { name: 'key', art: function (c) { return svg('<circle cx="21" cy="21" r="13" fill="none" stroke="' + c + '" stroke-width="8"/><path d="M30 30L55 55M45 45l9-3M38 38l8-3" stroke="' + c + '" stroke-width="8" stroke-linecap="round"/>'); } },
     { name: 'moon', art: function (c) { return svg('<path d="M44 6a26 26 0 1 0 14 40A30 30 0 0 1 44 6z" fill="' + c + '"/><path d="M50 10l1.8 4.6L56.4 16l-4.6 1.8L50 22.4l-1.8-4.6L43.6 16l4.6-1.4z" fill="#ffd166"/>'); } }
   ];
   var LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
   var NUMBERS = ['0','1','2','3','4','5','6','7','8','9','10','11','12','15','20'];
-  var DISCS = ['#ff8fa3','#ffd166','#4cc9c0','#8f7bff','#6ab8ff','#95d66b','#ffb35c','#f28fd0'];
-  var INKS = ['#a11c3f','#8a5a00','#0b5f59','#3d2a96','#124f86','#2f6116','#8a4a00','#7c1d5e'];
+  var DISCS = ['#ff8fa3','#ffd166','#4cc9c0','#ff7a59','#6ab8ff','#95d66b','#ffb35c','#f28fd0'];
+  var INKS = ['#a11c3f','#8a5a00','#0b5f59','#8f2d12','#124f86','#2f6116','#8a4a00','#7c1d5e'];
 
   /* ---------- state ---------- */
   var category = load('category', 'animals');
@@ -110,6 +110,9 @@
     $('stat-time').textContent = fmtTime(t);
     $('stat-time').classList.toggle('urgent', mode === 'sprint' && t <= 10.5 && state === 'playing');
     $('stat-time-label').textContent = mode === 'sprint' ? 'Left' : 'Time';
+    var catName = { animals: 'Animals', objects: 'Objects', letters: 'Letters', numbers: 'Numbers', mix: 'Mix' }[category];
+    $('hud-mode-name').textContent = catName + ' · ' + (mode === 'sprint' ? 'Sprint' : 'Calm');
+    $('hud-mode-sub').textContent = mode === 'sprint' ? '60 seconds · pop as many as you can' : 'Endless · checkpoint every 50';
   }
   function updateStart() {
     document.querySelectorAll('[data-cat]').forEach(function (b) {
@@ -159,9 +162,10 @@
     var golden = spawnCount % 20 === 0;
     var size = symbolSize() * (golden ? 0.92 : 1);
     var W = field.clientWidth, H = field.clientHeight, x = 0, y = 0, okPos = false;
+    var padTop = W < 640 ? 148 : 122, padBottom = 58;
     for (var attempt = 0; attempt < 40 && !okPos; attempt++) {
-      x = 8 + rng() * Math.max(1, W - size - 16);
-      y = 8 + rng() * Math.max(1, H - size - 16);
+      x = 10 + rng() * Math.max(1, W - size - 20);
+      y = padTop + rng() * Math.max(1, H - padTop - padBottom - size);
       okPos = symbols.every(function (s) {
         var dx = (x + size / 2) - (s.x + s.size / 2), dy = (y + size / 2) - (s.y + s.size / 2);
         return Math.hypot(dx, dy) > (size + s.size) * 0.44;
@@ -275,6 +279,7 @@
     field.querySelectorAll('.burst-dot,.float-score').forEach(function (n) { n.remove(); });
     $('start').classList.add('hidden');
     $('play').classList.remove('hidden');
+    document.body.classList.add('playing');
     hideOverlay();
     state = 'playing';
     startedAt = performance.now();
@@ -358,6 +363,7 @@
     clearInterval(timerId);
     hideOverlay();
     $('play').classList.add('hidden');
+    document.body.classList.remove('playing');
     $('start').classList.remove('hidden');
     updateStart();
     $('btn-play').focus();
@@ -378,6 +384,7 @@
     if (!muted) tone(880, 0.12, 'sine', 0.1);
   });
   document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape' && fsElement()) return; // Esc exits fullscreen, no pause
     if (ev.key === 'Escape' || ev.key.toLowerCase() === 'p') {
       if (state === 'playing') pause();
       else if (state === 'paused') resume();
@@ -396,11 +403,38 @@
       var W = field.clientWidth, H = field.clientHeight;
       symbols.forEach(function (s) {
         s.x = Math.min(s.x, Math.max(8, W - s.size - 8));
-        s.y = Math.min(s.y, Math.max(8, H - s.size - 8));
+        s.y = Math.max(W < 640 ? 148 : 122, Math.min(s.y, Math.max(8, H - s.size - 58)));
         s.el.style.left = s.x + 'px'; s.el.style.top = s.y + 'px';
       });
       if (state === 'playing') fillField();
     }, 180);
+  });
+
+  /* fullscreen: red button inside the game, also in the menu.
+     iPhone Safari has no element fullscreen: button hidden.
+     If the request is refused (iframe without allowfullscreen) it hides. */
+  var btnFs = $('btn-fullscreen');
+  function fsElement() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
+  function fsSupported() {
+    var el = document.documentElement;
+    return !!((document.fullscreenEnabled || document.webkitFullscreenEnabled) &&
+              (el.requestFullscreen || el.webkitRequestFullscreen));
+  }
+  function syncFs() { btnFs.setAttribute('aria-label', fsElement() ? 'Exit fullscreen' : 'Enter fullscreen'); }
+  if (!fsSupported()) btnFs.classList.add('hidden');
+  document.addEventListener('fullscreenchange', syncFs);
+  document.addEventListener('webkitfullscreenchange', syncFs);
+  btnFs.addEventListener('click', function () {
+    btnFs.blur();
+    try {
+      var pr;
+      if (fsElement()) pr = document.exitFullscreen ? document.exitFullscreen() : document.webkitExitFullscreen();
+      else {
+        var el = document.documentElement;
+        pr = el.requestFullscreen ? el.requestFullscreen() : el.webkitRequestFullscreen();
+      }
+      if (pr && pr.catch) pr.catch(function () { btnFs.classList.add('hidden'); });
+    } catch (err) { btnFs.classList.add('hidden'); }
   });
 
   updateStart();

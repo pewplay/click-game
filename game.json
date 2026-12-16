@@ -1,9 +1,9 @@
 {
   "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
   "title": "Click Game",
-  "description": "Pop colourful animals, objects, letters and numbers as they appear, chase golden symbols and streaks in this free browser clicker.",
-  "about": "Click Game is a cheerful popping game for quick breaks and small hands. Choose what to pop — animals, everyday objects, letters, numbers, or a mix of everything — and colourful symbols appear all over the screen. Every tap pops one with a burst of dots and a rising musical note, and new symbols keep arriving so the field is never empty.\n\nTwo paces, two moods. Calm is endless and relaxing, with a friendly checkpoint every 50 points asking whether to keep going or stop. Sprint gives you 60 seconds to pop as many as you can. Either way, a golden symbol worth 5 points appears every so often and fades if you ignore it, and popping quickly builds a streak: every streak of 10 earns a +5 bonus.\n\nThere is no way to lose, which makes it a handy mouse and touch warm-up and an easy first game for young kids learning letters and numbers — call each one out before you tap it. Your best Calm and Sprint scores are saved on your device.",
-  "howToPlay": "Pick a symbol family (Animals, Objects, Letters, Numbers or Mix) and a pace, then press Start popping. Click or tap symbols to pop them for a point each; the field refills as you play. Golden symbols are worth 5 but fade after a few seconds, and popping in quick succession builds a streak worth a +5 bonus every 10. In Calm mode you choose at each 50-point checkpoint whether to keep going; in Sprint mode the round ends when the 60-second timer runs out. Pause with the pause button, Esc or P, and end a round any time with the X button.",
+  "description": "Pop colourful sticker animals, objects, letters and numbers on dotted party paper, chase golden symbols and streaks in this free browser clicker.",
+  "about": "Click Game is a cheerful sticker-party popping game on cream dotted paper for quick breaks and small hands. Choose what to pop — animals, everyday objects, letters, numbers, or a mix of everything — and colourful symbols appear all over the screen. Every tap pops one with a burst of dots and a rising musical note, and new symbols keep arriving so the field is never empty.\n\nTwo paces, two moods. Calm is endless and relaxing, with a friendly checkpoint every 50 points asking whether to keep going or stop. Sprint gives you 60 seconds to pop as many as you can. Either way, a golden symbol worth 5 points appears every so often and fades if you ignore it, and popping quickly builds a streak: every streak of 10 earns a +5 bonus.\n\nThere is no way to lose, which makes it a handy mouse and touch warm-up and an easy first game for young kids learning letters and numbers — call each one out before you tap it. Your best Calm and Sprint scores are saved on your device.\n\nThere are no extra touch buttons: you tap the stickers directly, the score sits big at the top, and the red button in the top-right corner switches to fullscreen (on phones that support it).",
+  "howToPlay": "Pick a symbol family (Animals, Objects, Letters, Numbers or Mix) and a pace, then press Start popping. Click or tap the stickers directly to pop them for a point each; the field refills as you play. Golden symbols are worth 5 but fade after a few seconds, and popping in quick succession builds a streak worth a +5 bonus every 10. In Calm mode you choose at each 50-point checkpoint whether to keep going; in Sprint mode the round ends when the 60-second timer runs out. Pause with the pause button, Esc or P, end a round any time with the X button, and use the red top-right button for fullscreen.",
   "controls": [
     {
       "input": "Click / Tap",
@@ -24,6 +24,10 @@
     {
       "input": "X button",
       "action": "End the round and see your results"
+    },
+    {
+      "input": "Red button (top-right)",
+      "action": "Enter or exit fullscreen"
     }
   ],
   "tips": [
@@ -40,7 +44,7 @@
     },
     {
       "question": "Does it work on phones and tablets?",
-      "answer": "Yes. Just tap the symbols: they react the moment your finger touches the screen, and the game fits portrait and landscape."
+      "answer": "Yes. Just tap the stickers directly — no extra buttons. They react the moment your finger touches the screen, the game fits portrait and landscape, and the red top-right button gives fullscreen where the phone supports it."
     },
     {
       "question": "Does the game ever end?",
